@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AltStore Sources - One-Click Add</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .info-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-box h3 {
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+
+        .info-box ol {
+            margin-left: 20px;
+            line-height: 1.6;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-card .number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .sources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .source-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .source-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .source-card .source-url {
+            font-size: 0.85em;
+            color: #666;
+            word-break: break-all;
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+            background: #f5f5f5;
+            padding: 10px;
+            border-radius: 6px;
+            flex-grow: 1;
+        }
+
+        .source-card a {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            font-size: 1em;
+        }
+
+        .source-card a:active {
+            transform: scale(0.98);
+        }
+
+        .source-card a:hover {
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .footer {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 40px;
+            font-size: 0.9em;
+        }
+
+        .warning {
+            background: rgba(255, 193, 7, 0.2);
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            color: white;
+            font-size: 0.95em;
+        }
+
+        .select-all-container {
+            margin-bottom: 20px;
+        }
+
+        .select-all-container button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .select-all-container button:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 AltStore Sources</h1>
+            <p>One-Click Installation for iOS</p>
+        </header>
+
+        <div class="info-box">
+            <h3>📱 How to Use:</h3>
+            <ol>
+                <li>Open this page on your iPhone</li>
+                <li>Click the "Add Source" button for any source you want</li>
+                <li>AltStore will open and prompt you to add it</li>
+                <li>Tap "Add" in the confirmation dialog</li>
+                <li>Repeat for as many sources as you'd like!</li>
+            </ol>
+        </div>
+
+        <div class="warning">
+            ⚠️ <strong>Note:</strong> Some sources may be incompatible with AltStore (designed for ESign/TrollStore). Not all sources will work on all devices.
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="number">112</div>
+                <div class="label">Total Sources</div>
+            </div>
+            <div class="stat-card">
+                <div class="number">0</div>
+                <div class="label">Duplicates Removed</div>
+            </div>
+        </div>
+
+        <div class="sources-grid">
+            <div class="source-card">
+                <div class="source-url">https://flyinghead.github.io/flycast-builds/altstore.json</div>
+                <a href="altstore://source?url=https://flyinghead.github.io/flycast-builds/altstore.json">Add Source #1</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/Neoncat-OG/TrollStore-IPAs/main/apps_esign.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/Neoncat-OG/TrollStore-IPAs/main/apps_esign.json">Add Source #2</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://qnblackcat.github.io/AltStore/apps.json</div>
+                <a href="altstore://source?url=https://qnblackcat.github.io/AltStore/apps.json">Add Source #3</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://pokemmo.eu/altstore/</div>
+                <a href="altstore://source?url=https://pokemmo.eu/altstore/">Add Source #4</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://altstore.oatmealdome.me</div>
+                <a href="altstore://source?url=https://altstore.oatmealdome.me">Add Source #5</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://wuxu1.github.io/wuxu-complete-plus.json</div>
+                <a href="altstore://source?url=https://wuxu1.github.io/wuxu-complete-plus.json">Add Source #6</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://ipa.cypwn.xyz/cypwn.json</div>
+                <a href="altstore://source?url=https://ipa.cypwn.xyz/cypwn.json">Add Source #7</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://community-apps.sidestore.io/sidecommunity.json</div>
+                <a href="altstore://source?url=https://community-apps.sidestore.io/sidecommunity.json">Add Source #8</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://tiny.one/SpotC</div>
+                <a href="altstore://source?url=https://tiny.one/SpotC">Add Source #9</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/arichornloveralt/arichornloveralt.github.io/main/apps.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/arichornloveralt/arichornloveralt.github.io/main/apps.json">Add Source #10</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/whoeevee/EeveeSpotify/swift/repo.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/whoeevee/EeveeSpotify/swift/repo.json">Add Source #11</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://aio.yippee.rip/repo.json</div>
+                <a href="altstore://source?url=https://aio.yippee.rip/repo.json">Add Source #12</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://css.eyz.ink/appstore</div>
+                <a href="altstore://source?url=https://css.eyz.ink/appstore">Add Source #13</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://xitrix.github.io/iTorrent/AltStore.json</div>
+                <a href="altstore://source?url=https://xitrix.github.io/iTorrent/AltStore.json">Add Source #14</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://ish.app/altstore.json</div>
+                <a href="altstore://source?url=https://ish.app/altstore.json">Add Source #15</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://repository.apptesters.org</div>
+                <a href="altstore://source?url=https://repository.apptesters.org">Add Source #16</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://repo.whoeevee.com/esign</div>
+                <a href="altstore://source?url=https://repo.whoeevee.com/esign">Add Source #17</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://repo.madari.media/nightly/repo.json</div>
+                <a href="altstore://source?url=https://repo.madari.media/nightly/repo.json">Add Source #18</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://github.com/dvntm0/AltStore/raw/refs/heads/main/feather.json</div>
+                <a href="altstore://source?url=https://github.com/dvntm0/AltStore/raw/refs/heads/main/feather.json">Add Source #19</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/notrifty1/riftysrepo/refs/heads/main/reposource.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/notrifty1/riftysrepo/refs/heads/main/reposource.json">Add Source #20</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://altstore.oatmealdome.me/</div>
+                <a href="altstore://source?url=https://altstore.oatmealdome.me/">Add Source #21</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/driftywinds/driftywinds.github.io/master/AltStore/apps.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/driftywinds/driftywinds.github.io/master/AltStore/apps.json">Add Source #22</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://web.archive.org/web/20240828224000/https://raw.githubusercontent.com/swaggyP36000/TrollStore-IPAs/main/apps_esign.json</div>
+                <a href="altstore://source?url=https://web.archive.org/web/20240828224000/https://raw.githubusercontent.com/swaggyP36000/TrollStore-IPAs/main/apps_esign.json">Add Source #23</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://repo.realmzer.xyz</div>
+                <a href="altstore://source?url=https://repo.realmzer.xyz">Add Source #24</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/Gliddd4/gliddd4-repo/refs/heads/main/app.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/Gliddd4/gliddd4-repo/refs/heads/main/app.json">Add Source #25</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://repo.chungchi365.com/repo.json</div>
+                <a href="altstore://source?url=https://repo.chungchi365.com/repo.json">Add Source #26</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/zigwangles/zigwangles-repo/refs/heads/main/app-repo.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/zigwangles/zigwangles-repo/refs/heads/main/app-repo.json">Add Source #27</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/AntonP29/AntonP29-Repo/refs/heads/main/repo.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/AntonP29/AntonP29-Repo/refs/heads/main/repo.json">Add Source #28</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://repo.owo.network/</div>
+                <a href="altstore://source?url=https://repo.owo.network/">Add Source #29</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://balackburn.github.io/Apollo/apps.json</div>
+                <a href="altstore://source?url=https://balackburn.github.io/Apollo/apps.json">Add Source #30</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://apps.altstore.io/</div>
+                <a href="altstore://source?url=https://apps.altstore.io/">Add Source #31</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://bit.ly/Altstore-complete</div>
+                <a href="altstore://source?url=https://bit.ly/Altstore-complete">Add Source #32</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://appmarket.tech/altstore.json</div>
+                <a href="altstore://source?url=https://appmarket.tech/altstore.json">Add Source #33</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/Auties00/Artemis/refs/heads/main/source.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/Auties00/Artemis/refs/heads/main/source.json">Add Source #34</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://bunduuk.github.io/altstore-source/apps.json</div>
+                <a href="altstore://source?url=https://bunduuk.github.io/altstore-source/apps.json">Add Source #35</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://get.furaffinity.app/altstore-world/</div>
+                <a href="altstore://source?url=https://get.furaffinity.app/altstore-world/">Add Source #36</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://ipa.cypwn.xyz/cypwn_ts.json</div>
+                <a href="altstore://source?url=https://ipa.cypwn.xyz/cypwn_ts.json">Add Source #37</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://enmity-mod.github.io/repo/altstore.json</div>
+                <a href="altstore://source?url=https://enmity-mod.github.io/repo/altstore.json">Add Source #38</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://github.com/khcrysalis/Feather/raw/main/app-repo.json</div>
+                <a href="altstore://source?url=https://github.com/khcrysalis/Feather/raw/main/app-repo.json">Add Source #39</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://therealfoxster.github.io/altsource/apps.json</div>
+                <a href="altstore://source?url=https://therealfoxster.github.io/altsource/apps.json">Add Source #40</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://hottubapp.io/altstore</div>
+                <a href="altstore://source?url=https://hottubapp.io/altstore">Add Source #41</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://altstore.ignitedemulator.com</div>
+                <a href="altstore://source?url=https://altstore.ignitedemulator.com">Add Source #42</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/Nyasami/Ksign/refs/heads/main/repo.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/Nyasami/Ksign/refs/heads/main/repo.json">Add Source #43</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://alts.lao.sb</div>
+                <a href="altstore://source?url=https://alts.lao.sb">Add Source #44</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://buildbot.libretro.com/stable/altstore.json</div>
+                <a href="altstore://source?url=https://buildbot.libretro.com/stable/altstore.json">Add Source #45</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/LiveContainer/LiveContainer/refs/heads/main/apps.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/LiveContainer/LiveContainer/refs/heads/main/apps.json">Add Source #46</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://theodyssey.dev/altstore/odysseysource.json</div>
+                <a href="altstore://source?url=https://theodyssey.dev/altstore/odysseysource.json">Add Source #47</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/vizunchik/AltStoreRus/master/apps.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/vizunchik/AltStoreRus/master/apps.json">Add Source #48</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://alt.crystall1ne.dev</div>
+                <a href="altstore://source?url=https://alt.crystall1ne.dev">Add Source #49</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://pokemmo.com/altstore/</div>
+                <a href="altstore://source?url=https://pokemmo.com/altstore/">Add Source #50</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://provenance-emu.com/apps.json</div>
+                <a href="altstore://source?url=https://provenance-emu.com/apps.json">Add Source #51</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://quarksources.github.io/dist/quantumsource.min.json</div>
+                <a href="altstore://source?url=https://quarksources.github.io/dist/quantumsource.min.json">Add Source #52</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://bit.ly/Quantumsource-plus</div>
+                <a href="altstore://source?url=https://bit.ly/Quantumsource-plus">Add Source #53</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://quarksources.github.io/quarksource-cracked.json</div>
+                <a href="altstore://source?url=https://quarksources.github.io/quarksource-cracked.json">Add Source #54</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://randomblock1.com/altstore/apps.json</div>
+                <a href="altstore://source?url=https://randomblock1.com/altstore/apps.json">Add Source #55</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://spotc-repo.yodaluca.dev/AltStore%20Repo.json</div>
+                <a href="altstore://source?url=https://spotc-repo.yodaluca.dev/AltStore%2520Repo.json">Add Source #56</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://taurine.app/altstore/taurinestore.json</div>
+                <a href="altstore://source?url=https://taurine.app/altstore/taurinestore.json">Add Source #57</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://alt.getutm.app</div>
+                <a href="altstore://source?url=https://alt.getutm.app">Add Source #58</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://wuxu1.github.io/wuxu-complete.json</div>
+                <a href="altstore://source?url=https://wuxu1.github.io/wuxu-complete.json">Add Source #59</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/Balackburn/YTLitePlusAltstore/main/apps.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/Balackburn/YTLitePlusAltstore/main/apps.json">Add Source #60</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://azu0609.github.io/repo/altstore_repo.json</div>
+                <a href="altstore://source?url=https://azu0609.github.io/repo/altstore_repo.json">Add Source #61</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/cbruegg/altstore-source/refs/heads/main/source.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/cbruegg/altstore-source/refs/heads/main/source.json">Add Source #62</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/driftywinds/driftywinds.github.io/master/AltStore/nyx.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/driftywinds/driftywinds.github.io/master/AltStore/nyx.json">Add Source #63</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/driftywinds/driftywinds.github.io/master/AltStore/theta.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/driftywinds/driftywinds.github.io/master/AltStore/theta.json">Add Source #64</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://repo.ethsign.fyi</div>
+                <a href="altstore://source?url=https://repo.ethsign.fyi">Add Source #65</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/lo-cafe/winston-altstore/main/apps.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/lo-cafe/winston-altstore/main/apps.json">Add Source #66</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://esign.yyyue.xyz/app.json</div>
+                <a href="altstore://source?url=https://esign.yyyue.xyz/app.json">Add Source #67</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://alt.thatstel.la/</div>
+                <a href="altstore://source?url=https://alt.thatstel.la/">Add Source #68</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://apps.nabzclan.vip/repos/altstore.php</div>
+                <a href="altstore://source?url=https://apps.nabzclan.vip/repos/altstore.php">Add Source #69</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://apps.sidestore.io/</div>
+                <a href="altstore://source?url=https://apps.sidestore.io/">Add Source #70</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://binnichtaktiv.signapp.me/repo/esign.json</div>
+                <a href="altstore://source?url=https://binnichtaktiv.signapp.me/repo/esign.json">Add Source #71</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://burritosoftware.github.io/altstore/channels/burritosource.json</div>
+                <a href="altstore://source?url=https://burritosoftware.github.io/altstore/channels/burritosource.json">Add Source #72</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://connect.sidestore.io/apps.json</div>
+                <a href="altstore://source?url=https://connect.sidestore.io/apps.json">Add Source #73</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://cranci.tech/repo.json</div>
+                <a href="altstore://source?url=https://cranci.tech/repo.json">Add Source #74</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://driftywinds.github.io/repos/esign.json</div>
+                <a href="altstore://source?url=https://driftywinds.github.io/repos/esign.json">Add Source #75</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://dvntm0.github.io/AltStore/raw/refs/heads/main/esign.json</div>
+                <a href="altstore://source?url=https://dvntm0.github.io/AltStore/raw/refs/heads/main/esign.json">Add Source #76</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://floridaman7588.me/altjb/altsource.json</div>
+                <a href="altstore://source?url=https://floridaman7588.me/altjb/altsource.json">Add Source #77</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://gbox.run/Public/Source.json</div>
+                <a href="altstore://source?url=https://gbox.run/Public/Source.json">Add Source #78</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://hann8n.github.io/JackCracks/MovieboxPro.json</div>
+                <a href="altstore://source?url=https://hann8n.github.io/JackCracks/MovieboxPro.json">Add Source #79</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://ia601404.us.archive.org/11/items/ms_20220903/MS.json</div>
+                <a href="altstore://source?url=https://ia601404.us.archive.org/11/items/ms_20220903/MS.json">Add Source #80</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://ia601407.us.archive.org/11/items/ms_20220903/MS.json</div>
+                <a href="altstore://source?url=https://ia601407.us.archive.org/11/items/ms_20220903/MS.json">Add Source #81</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://ia601505.us.archive.org/10/items/motoca-store/Motoca%20Store.json</div>
+                <a href="altstore://source?url=https://ia601505.us.archive.org/10/items/motoca-store/Motoca%2520Store.json">Add Source #82</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://ikghd.site/repo.json</div>
+                <a href="altstore://source?url=https://ikghd.site/repo.json">Add Source #83</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://ipa.thuthuatjb.com/repo</div>
+                <a href="altstore://source?url=https://ipa.thuthuatjb.com/repo">Add Source #84</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://ittza7aa.com/repo.json</div>
+                <a href="altstore://source?url=https://ittza7aa.com/repo.json">Add Source #85</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://lo-cafe/winston-altstore/main/apps.json</div>
+                <a href="altstore://source?url=https://lo-cafe/winston-altstore/main/apps.json">Add Source #86</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://madari.media/nightly/repo.json</div>
+                <a href="altstore://source?url=https://madari.media/nightly/repo.json">Add Source #87</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://nabzclan.vip/repos/esign.php</div>
+                <a href="altstore://source?url=https://nabzclan.vip/repos/esign.php">Add Source #88</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://qingsongqian.github.io/all.html</div>
+                <a href="altstore://source?url=https://qingsongqian.github.io/all.html">Add Source #89</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://quarksources.github.io/quantumsource++.json</div>
+                <a href="altstore://source?url=https://quarksources.github.io/quantumsource++.json">Add Source #90</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://quarksources.github.io/quantumsource.json</div>
+                <a href="altstore://source?url=https://quarksources.github.io/quantumsource.json">Add Source #91</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/Omni-Development/The-Omni-Repository/refs/heads/main/app-repo.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/Omni-Development/The-Omni-Repository/refs/heads/main/app-repo.json">Add Source #92</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/RealBlackAstronaut/CelestialRepo/main/CelestialRepo.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/RealBlackAstronaut/CelestialRepo/main/CelestialRepo.json">Add Source #93</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/TheNightmanCodeth/chromium-ios/master/altstore-source.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/TheNightmanCodeth/chromium-ios/master/altstore-source.json">Add Source #94</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/WhySooooFurious/Ultimate-Sideloading-Guide/refs/heads/main/app-repo.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/WhySooooFurious/Ultimate-Sideloading-Guide/refs/heads/main/app-repo.json">Add Source #95</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/YourName028/System-Apps/main/repo.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/YourName028/System-Apps/main/repo.json">Add Source #96</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/actuallyaridan/NeoFreeBird/refs/heads/main/AltSource.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/actuallyaridan/NeoFreeBird/refs/heads/main/AltSource.json">Add Source #97</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/arichornloverALT/arichornloveralt.github.io/main/apps2.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/arichornloverALT/arichornloveralt.github.io/main/apps2.json">Add Source #98</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/jay-goobuh/samhub/main/apps</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/jay-goobuh/samhub/main/apps">Add Source #99</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/qnblackcat/AltStore/gh-pages/apps.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/qnblackcat/AltStore/gh-pages/apps.json">Add Source #100</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/sinceohsix/lcdl-repo/refs/heads/main/repo.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/sinceohsix/lcdl-repo/refs/heads/main/repo.json">Add Source #101</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://raw.githubusercontent.com/ssalggnikool/.github/refs/heads/main/b.json</div>
+                <a href="altstore://source?url=https://raw.githubusercontent.com/ssalggnikool/.github/refs/heads/main/b.json">Add Source #102</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://repo.starfiles.co</div>
+                <a href="altstore://source?url=https://repo.starfiles.co">Add Source #103</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://repo.ucerts.io</div>
+                <a href="altstore://source?url=https://repo.ucerts.io">Add Source #104</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://repo.zsign.app/repo.json</div>
+                <a href="altstore://source?url=https://repo.zsign.app/repo.json">Add Source #105</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://repos.yattee.stream/alt/apps.json</div>
+                <a href="altstore://source?url=https://repos.yattee.stream/alt/apps.json">Add Source #106</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://rickowens.su/repo.json</div>
+                <a href="altstore://source?url=https://rickowens.su/repo.json">Add Source #107</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://tweakrain.pages.dev/ios/altstore.json</div>
+                <a href="altstore://source?url=https://tweakrain.pages.dev/ios/altstore.json">Add Source #108</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://web.archive.org/web/20210225095501if_/https://appybois.com/</div>
+                <a href="altstore://source?url=https://web.archive.org/web/20210225095501if_/https://appybois.com/">Add Source #109</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://web.archive.org/web/20250310010244if_/https://repo.realmzer.xyz/</div>
+                <a href="altstore://source?url=https://web.archive.org/web/20250310010244if_/https://repo.realmzer.xyz/">Add Source #110</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://website.burrito.software/altstore/channels/burritosource.json</div>
+                <a href="altstore://source?url=https://website.burrito.software/altstore/channels/burritosource.json">Add Source #111</a>
+            </div>
+            <div class="source-card">
+                <div class="source-url">https://www.sachcharak.com/esign/repo/RAK.json</div>
+                <a href="altstore://source?url=https://www.sachcharak.com/esign/repo/RAK.json">Add Source #112</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>💡 Tip: Bookmark this page for easy access anytime you want to add more sources!</p>
+            <p style="margin-top: 10px; opacity: 0.7;">Created for Josh • AltStore Source Manager</p>
+        </div>
+    </div>
+</body>
+</html>
